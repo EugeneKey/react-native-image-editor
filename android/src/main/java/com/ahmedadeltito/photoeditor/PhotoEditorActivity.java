@@ -205,9 +205,11 @@ public class PhotoEditorActivity
         // undoTextView.setTypeface(icomoon);
         clearAllTextView.setTypeface(icomoon);
         if ("checkmark".equals(getIntent().getStringExtra("confirmIcon"))) {
-            goToNextTextView.setTypeface(Typeface.DEFAULT);
-            goToNextTextView.setText("\u2713");
-            goToNextTextView.setContentDescription(getTranslation("saveTitle"));
+            goToNextTextView.setVisibility(View.GONE);
+            View confirmEdits = findViewById(R.id.confirm_edits);
+            confirmEdits.setContentDescription(getTranslation("saveTitle"));
+            confirmEdits.setVisibility(View.VISIBLE);
+            confirmEdits.setOnClickListener(this);
         } else {
             goToNextTextView.setTypeface(icomoon);
         }
@@ -837,7 +839,7 @@ public class PhotoEditorActivity
         //     undoViews();
         } else if (v.getId() == R.id.erase_drawing_tv) {
             eraseDrawing();
-        } else if (v.getId() == R.id.go_to_next_screen_tv) {
+        } else if (v.getId() == R.id.go_to_next_screen_tv || v.getId() == R.id.confirm_edits) {
             returnBackWithUpdateImage();
         }
     }

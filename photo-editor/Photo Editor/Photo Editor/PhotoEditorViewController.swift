@@ -119,8 +119,15 @@ public final class PhotoEditorViewController: UIViewController {
             setupCaptionInput()
         }
         if useCheckmark {
-            confirmButton.titleLabel?.font = .systemFont(ofSize: 34, weight: .semibold)
-            confirmButton.setTitle("\u{2713}", for: .normal)
+            if #available(iOS 13.0, *) {
+                let configuration = UIImage.SymbolConfiguration(pointSize: 24, weight: .semibold)
+                confirmButton.setTitle(nil, for: .normal)
+                confirmButton.setImage(UIImage(systemName: "checkmark", withConfiguration: configuration), for: .normal)
+                confirmButton.tintColor = .white
+            } else {
+                confirmButton.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
+                confirmButton.setTitle(TranslationService.shared.getTranslation(for: "doneTitle"), for: .normal)
+            }
             confirmButton.accessibilityLabel = TranslationService.shared.getTranslation(for: "saveTitle")
         }
     }

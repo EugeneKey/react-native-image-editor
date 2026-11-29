@@ -281,6 +281,14 @@
                         android:text="@string/ic_continue"
                         android:textColor="#FFFFFF"
                         android:textSize="40sp" />
+                    <ImageButton
+                        android:id="@+id/confirm_edits"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:scaleType="center"
+                        android:src="@drawable/photo_editor_done"
+                        android:visibility="gone" />
                 </LinearLayout>
 
             </RelativeLayout>
