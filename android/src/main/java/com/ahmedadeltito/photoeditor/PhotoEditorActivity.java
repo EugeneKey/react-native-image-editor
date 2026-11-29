@@ -204,7 +204,13 @@ public class PhotoEditorActivity
         saveTextView.setTypeface(icomoon);
         // undoTextView.setTypeface(icomoon);
         clearAllTextView.setTypeface(icomoon);
-        goToNextTextView.setTypeface(icomoon);
+        if ("checkmark".equals(getIntent().getStringExtra("confirmIcon"))) {
+            goToNextTextView.setTypeface(Typeface.DEFAULT);
+            goToNextTextView.setText("\u2713");
+            goToNextTextView.setContentDescription(getTranslation("saveTitle"));
+        } else {
+            goToNextTextView.setTypeface(icomoon);
+        }
         deleteTextView.setTypeface(icomoon);
         addRotateTextView.setTypeface(icomoon);
 
@@ -319,6 +325,10 @@ public class PhotoEditorActivity
             .getExtras()
             .getSerializable("hiddenControls");
         for (int i = 0; i < hiddenControls.size(); i++) {
+            if ("caption".equals(hiddenControls.get(i)) && messageInput != null) {
+                messageInput.setVisibility(View.GONE);
+                messageInput = null; // Drawing mode must not restore the caption on exit.
+            }
             if (hiddenControls.get(i).toString().equalsIgnoreCase("text")) {
                 addTextView.setVisibility(View.INVISIBLE);
             }

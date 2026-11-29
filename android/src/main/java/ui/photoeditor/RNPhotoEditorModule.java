@@ -112,6 +112,9 @@ public class RNPhotoEditorModule extends ReactContextBaseJavaModule {
         intent.putExtra("colorPickerColors", colorPickerColors);
         intent.putExtra("hiddenControls", hiddenControlsIntent);
         intent.putExtra("stickers", stickersIntent);
+        if (props.hasKey("confirmIcon") && !props.isNull("confirmIcon")) {
+            intent.putExtra("confirmIcon", props.getString("confirmIcon"));
+        }
         if (props.hasKey("messageText") && !props.isNull("messageText")) {
             intent.putExtra("messageText", props.getString("messageText"));
         }

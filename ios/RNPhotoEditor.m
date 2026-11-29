@@ -93,6 +93,7 @@ RCT_EXPORT_METHOD(Edit:(nonnull NSDictionary *)props onDone:(RCTResponseSenderBl
         }
 
         photoEditor.hiddenControls = passHiddenControls;
+        photoEditor.useCheckmark = [props[@"confirmIcon"] isEqual:@"checkmark"];
 
         //Process Colors
         NSArray *colors = [props objectForKey: @"colors"];

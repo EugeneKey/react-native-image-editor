@@ -25,7 +25,8 @@ export interface PhotoEditorProps {
     messageText?: string
     colors?: string[]
     stickers?: string[]
-    hiddenControls?: ('text' | 'clear' | 'draw' | 'save' | 'share' | 'sticker' | 'crop')[]
+    hiddenControls?: ('caption' | 'text' | 'clear' | 'draw' | 'save' | 'share' | 'sticker' | 'crop')[]
+    confirmIcon?: 'send' | 'checkmark'
     languages: Language
     onDone?: (result: PhotoEditorResult) => void
     onCancel?: (resultCode: number) => void

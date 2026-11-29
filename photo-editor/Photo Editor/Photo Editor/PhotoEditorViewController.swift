@@ -25,6 +25,8 @@ public final class PhotoEditorViewController: UIViewController {
     @IBOutlet weak var bottomGradient: UIView!
     
     @IBOutlet weak var doneButton: UIButton!
+    @IBOutlet weak var confirmButton: UIButton!
+    @objc public var useCheckmark = false
     @IBOutlet weak var deleteView: UIView!
     @IBOutlet weak var colorsCollectionView: UICollectionView!
     @IBOutlet weak var colorPickerView: UIView!
@@ -113,7 +115,14 @@ public final class PhotoEditorViewController: UIViewController {
 
         // set languages for controls
         doneButton.setTitle(TranslationService.shared.getTranslation(for: "doneTitle"), for: .normal)
-        setupCaptionInput()
+        if !hiddenControls.contains("caption") {
+            setupCaptionInput()
+        }
+        if useCheckmark {
+            confirmButton.titleLabel?.font = .systemFont(ofSize: 34, weight: .semibold)
+            confirmButton.setTitle("\u{2713}", for: .normal)
+            confirmButton.accessibilityLabel = TranslationService.shared.getTranslation(for: "saveTitle")
+        }
     }
     
     func configureCollectionView() {
